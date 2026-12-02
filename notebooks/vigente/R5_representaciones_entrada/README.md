@@ -1,6 +1,6 @@
 # R5 - Representaciones de entrada: notebooks vigentes
 
-**Estado: implementados; pendientes de ejecución y revisión en Falcon.** Las interpretaciones de los seis notebooks se redactarán solo con los resultados reales ejecutados.
+**Estado: cerrado.** Los seis notebooks se ejecutaron y revisaron en Falcon con las evidencias experimentales reales, y sus versiones ejecutadas se versionan con sus resultados. Las interpretaciones se redactaron solo con esos resultados.
 
 Esta carpeta documenta, con el protocolo experimental vigente, el Resultado 5 del informe: la segmentación U-Net fuera de pliegue (OOF), la generación de regiones de interés (ROI) y la comparación de tres representaciones de entrada para clasificar tumores ováricos (no malignos frente a malignos) en ecografía 2D, con las 820 imágenes elegibles de desarrollo (782 no malignas y 38 malignas) y la partición `phash_le8_v1`:
 
@@ -20,6 +20,26 @@ Los notebooks **consumen evidencias ya generadas** en Falcon: no entrenan, no re
 | 04 | `04_generacion_y_verificacion_roi.ipynb` | Procedimiento de generación de los ROI (lectura estática de `roi.py`); verificación de los 1640 recortes con una reconstrucción **independiente** de cajas, recortes y cobertura, en memoria; cobertura con y sin fallback; casos con cobertura < 0.5; tamaño de recortes; ejemplos A, B-híbrida y C sobre una misma imagen |
 | 05 | `05_comparacion_representaciones.ipynb` | A, B-híbrida y C con la **semilla común 42**: ejecuciones válidas, comparabilidad, integridad del reporte oficial, curvas de entrenamiento, métricas con IC oficiales, ΔAP oficiales, curvas ROC y PR, matrices de confusión, AP por pliegue |
 | 06 | `06_analisis_errores.ipynb` | Análisis exploratorio de errores entre A, B-híbrida y C: matrices de transición, patrones, errores compartidos, relación descriptiva con Dice, IoU, cobertura y fallback, casos difíciles de R4 y ejemplos con reglas deterministas |
+
+## Cierre de R5 y verificaciones registradas
+
+Resultado de la ejecución en Falcon (salidas conservadas en los notebooks):
+
+- **Partición y población:** 820 imágenes elegibles (782 no malignas y 38 malignas), SHA-256 de la partición `b28badc4…`; sin solapamiento de imágenes ni de grupos de similitud entre entrenamiento, validación interna y predicción OOF en ninguno de los cinco U-Net.
+- **Segmentación:** cinco segmentadores válidos (50 épocas, un mismo commit, la partición y la receta vigentes); el segmentador del pliegue 0 procede de `intento_02` y los demás de `intento_01`. Roles registrados frente a recalculados: 0 discrepancias. Máscaras OOF: 820, una por imagen. El resumen oficial de métricas coincide con lo recalculado, global y por pliegue.
+- **ROI:** 1640 recortes (820 imágenes × 2 fuentes) verificados en vivo con 0 discrepancias; un caso de fallback del ROI predicho (imagen `827`) y ninguno del de referencia; 59 imágenes con cobertura < 0.5.
+- **Clasificación:** 15 ejecuciones válidas de A (R4), 15 de B-híbrida y 15 de C (semilla común 42 en la comparación); 1 intento no válido en `completa/` documentado y excluido. Las métricas recalculadas desde las predicciones guardadas coinciden con `T-B1_por_semilla`, y el A con la semilla 42 de R4 coincide con el A de `T-B1`.
+- Estas son verificaciones **técnicas**. **La conformidad académica del asesor sigue pendiente** y no se da por otorgada.
+
+AP fuera de pliegue con la **semilla 42** (detalle, intervalos y cautelas en el notebook 05):
+
+| | A | B-híbrida | C |
+|---|---|---|---|
+| ResNet50 | 0.6124 | 0.4228 | 0.5390 |
+| DenseNet121 | 0.6085 | 0.3440 | 0.6211 |
+| ConvNeXt-Tiny | 0.4294 | 0.2186 | 0.3921 |
+
+B-híbrida obtiene un AP menor que A en las tres arquitecturas y C no muestra una mejora concluyente sobre A. Son resultados condicionales a la semilla 42 (B-híbrida y C tienen una sola semilla); no equivalen a superioridad estadística ni a una selección: la selección de la configuración corresponde a R6 (`../R6_seleccion_configuracion/`).
 
 ## Ejecuciones y artefactos válidos
 
@@ -63,11 +83,11 @@ Los notebooks 01 y 04 tienen `VERIFICACION_EN_VIVO = True` por defecto (lectura 
 
 ## Relación con los notebooks históricos
 
-Los siete notebooks de `notebooks/R5_input_representation/` documentan el estudio preliminar (mapeo histórico, partición 800/200/469, tres semillas) y **permanecen en su ubicación por trazabilidad**; no se mueven, no se editan y **no se ejecutan**:
+Los siete notebooks del estudio preliminar (mapeo histórico, partición 800/200/469, tres semillas) se conservan por trazabilidad; no se editan y **no se ejecutan**. Tres permanecen en `notebooks/R5_input_representation/` y cuatro se archivaron en `notebooks/historico/R5_representaciones_mapeo_v1/`:
 
-- `00_verificacion_entrada_segmentacion` y `02_evaluacion_unet_baseline` incluyeron el conjunto de prueba (accesos históricos documentados); su reejecución puede además sobrescribir `models/segmentation/unet_baseline_best.pth`. Los notebooks de esta carpeta no leen sus salidas ni sus rutas.
-- `01_unet_baseline` es el origen de la receta del U-Net; está citado por ruta en configuración, código y registros protegidos. Solo se leen sus celdas de código.
-- `03_analisis_roi_fallback`, `04_verificacion_rois`, `05_analisis_comparacion_abc` y `smoke_test_integracion_ABC` son del estudio preliminar; sus cifras no se reutilizan.
+- `R5_input_representation/00_verificacion_entrada_segmentacion` y `02_evaluacion_unet_baseline` incluyeron el conjunto de prueba (accesos históricos documentados); su reejecución puede además sobrescribir `models/segmentation/unet_baseline_best.pth`. Los notebooks de esta carpeta no leen sus salidas ni sus rutas.
+- `R5_input_representation/01_unet_baseline` es el origen de la receta del U-Net; permanece en su ruta porque está citado en configuración, código y registros protegidos. Solo se leen sus celdas de código.
+- `historico/R5_representaciones_mapeo_v1/`: `03_analisis_roi_fallback`, `04_verificacion_rois`, `05_analisis_comparacion_abc` y `smoke_test_integracion_ABC` (estudio preliminar; sus cifras no se reutilizan).
 
 ## Limitaciones declaradas
 
@@ -76,5 +96,5 @@ Los siete notebooks de `notebooks/R5_input_representation/` documentan el estudi
 - Las máscaras y los recortes se aceptaron solo para una comparación **exploratoria**; la calidad de segmentación es menor en la clase maligna (38 imágenes).
 - C usa máscaras de referencia al evaluar (no desplegable); B-híbrida y C pueden elegir checkpoints distintos porque sus entradas de validación difieren. Las representaciones difieren además del ROI en la escala efectiva (reescalado a 224 × 224 con relleno).
 - Los intervalos oficiales no cubren la variabilidad del entrenamiento, de la partición ni del segmentador; no hay ajuste por comparaciones múltiples.
-- El análisis de errores es exploratorio y no establece causalidad; no modifica ninguna decisión experimental ni anticipa R6.
+- El análisis de errores es exploratorio y no establece causalidad; no modifica ninguna decisión experimental ni sustituye la selección de R6.
 - La conformidad académica del asesor sobre la partición sigue pendiente.

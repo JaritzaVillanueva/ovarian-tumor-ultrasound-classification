@@ -10,6 +10,9 @@ This directory preserves preliminary experiments and earlier analyses that prece
 | `baselines_preliminares/<arch>/04_evaluacion_<arch>.ipynb`    | Evaluation of the preliminary models on test                    |
 | `00_seleccion_modelo.ipynb`                                   | Previous analysis with ROC-AUC criterion                        |
 | `04_analisis_resultados_formales_R5_R6.ipynb`                 | Earlier single-seed analysis and R6 selection rule              |
+| `R2_dataset_mapeo_v1/`                                        | R2 notebooks 02 to 05 of the previous mapping                   |
+| `R4_benchmark_mapeo_v1/`                                      | Preliminary R4 benchmark analysis (9 runs, 800/200 partition)   |
+| `R5_representaciones_mapeo_v1/`                               | R5 notebooks `03_analisis_roi_fallback`, `04_verificacion_rois`, `05_analisis_comparacion_abc` and `smoke_test_integracion_ABC` of the preliminary study (historical mapping, 800/200/469 partition), archived unchanged. R5 notebooks `00`, `01` and `02` stay in `notebooks/R5_input_representation/` because records cite their paths |
 
 Preliminary results are stored in `results/classification/<arch>_baseline/`, with local checkpoints in `models/classification/`.
 
@@ -35,7 +38,7 @@ The `*_baseline.yaml` files in `configs/classification/` belong to this later fo
 
 `00_seleccion_modelo.ipynb` evaluated mean validation ROC-AUC across three seeds, with which DenseNet121-A ranks first. Its outputs are stored in `results/classification/r6_model_selection/historico/`.
 
-The current R6 selection follows the approved IOV: highest mean validation AP across three seeds (`notebooks/R6_model_selection/01_seleccion_modelo_IOV_AP.ipynb`), which selects **ConvNeXt-Tiny-A**. ROC-AUC is kept there as an alternative sensitivity analysis.
+Under the **historical mapping**, the R6 selection followed the then-approved IOV: highest mean validation AP across three seeds (`notebooks/R6_model_selection/01_seleccion_modelo_IOV_AP.ipynb`), which selected **ConvNeXt-Tiny-A**. ROC-AUC is kept there as an alternative sensitivity analysis. That notebook is **not archived yet**: it stays in `notebooks/R6_model_selection/`, is not edited and must not be re-executed (it can overwrite historical results). Its figures are not valid for the current binary mapping v2; the current R6 notebook is `notebooks/vigente/R6_seleccion_configuracion/01_seleccion_configuracion.ipynb`.
 
 ## Reproducibility Notes
 
@@ -44,4 +47,4 @@ The current R6 selection follows the approved IOV: highest mean validation AP ac
 - The single-seed analysis reads `results/classification/formal/` and must remain at its current directory depth.
 - The U-Net's historical test evaluation is documented separately in `notebooks/R5_input_representation/README.md`.
 
-Current training and model selection are implemented in `src/classification/run_experiment.py` and `notebooks/R6_model_selection/01_seleccion_modelo_IOV_AP.ipynb`, respectively.
+Historical training and model selection were implemented in `src/classification/run_experiment.py` and `notebooks/R6_model_selection/01_seleccion_modelo_IOV_AP.ipynb`, respectively. The current protocol's notebooks are in `notebooks/vigente/` (see `notebooks/README.md`).
