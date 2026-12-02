@@ -7,7 +7,7 @@
 
 - Verifica **funcionalidad** (cargar, visualizar, clasificar, gestionar errores) de la interfaz Tkinter con el **sistema congelado** (declaración D-060: DenseNet121 + A, 15 modelos, preprocesamiento de G2, promedio aritmético simple, umbral `0.08456226376195748` con `puntuación >= umbral`).
 - **No** repite D-072, D-074, D-075 ni R8; **no** abre el test; **no** calcula métricas de clasificación; **no** lee etiquetas; **no** compara con el OOF ni con la tolerancia de D-072; **no** entrena, recalibra ni cambia el sistema, G2–R8 o el informe.
-- Imágenes: una **sintética** generada por el script (no clínica) y dos de **desarrollo** (`train/images`, las dos primeras por nombre; regla sin etiquetas). Las imágenes de desarrollo fueron vistas en entrenamiento por 12 de los 15 modelos: **la clase mostrada no es evidencia de desempeño**.
+- Imágenes: una **sintética** generada por el script (no clínica) y dos de **desarrollo**. Por defecto el script toma las dos primeras de `train/images` por nombre (regla sin etiquetas); **para la demostración de R9 se pasan los dos ejemplos fijados en D-077** con `--imagen-desarrollo` (Caso A: `1.JPG`, categoría 4, clase v2 0; Caso B: `1417.JPG`, categoría 7, clase v2 1; selección objetiva fijada antes de consultar predicciones, `src/gui/ejemplos_demostracion.py`). Las imágenes de desarrollo fueron vistas en entrenamiento por 12 de los 15 modelos: **la clase mostrada no es evidencia de desempeño**.
 
 ## 2. Base de evidencia numérica (resumen; detalle en `Reportes/trazabilidad/registro_decisiones.md`)
 
@@ -145,3 +145,29 @@ Códigos de salida del paso 5: `0` todos los casos superados; `6` algún caso no
 | R9.3 El modelo final se presenta como prototipo básico de sistema de apoyo diagnóstico | Opción A (D-071): texto literal del indicador con los calificativos «académico», «demostrativo», «sin validez diagnóstica», «no destinado al uso clínico», «no es un dispositivo médico»; avisos visibles (P99) | implementado; pendiente de captura (P99/P00) |
 
 La terminología «benigno/maligno» se conserva por decisión de la autora (2026-11-21); la interfaz explica siempre el mapeo v2 subyacente (negativa = lesión no maligna, categorías originales 0, 1, 2, 3, 4 y 6; positiva = categoría 7).
+
+## 10. Enmienda 1 (D-078, 2026-11-23): presentación v2 (rediseño visual)
+
+- **Razón:** mejora visual de la ventana (encabezado, paneles, información metodológica en pestaña, distribución adaptable) sin cambiar el clasificador. **Impacto:** ninguno sobre CF-1…CF-8 ni sobre los 20 casos; la presentación v1 (`src/gui/app_tk.py`) y sus evidencias (`results/r9_gui/evidencia_funcional/D-076*/`) **se conservan sin cambios**. La v2 (`src/gui/app_tk_v2.py`) hereda de la v1 toda la lógica de F1–F3.
+- **Evidencias separadas:** la v2 se valida con `--interfaz v2` bajo el token `CONFIRMADO:D-078` y escribe en `results/r9_gui/evidencia_funcional/D-078[sufijo]/`; la v1 sigue con `CONFIRMADO:D-076`. Los resultados observados de cada presentación se registran por separado.
+- **Criterio para reemplazar la v1 por la v2 como interfaz por defecto (propuesto):** (R1) los 20 casos «superada» con la v2 y los 15 checkpoints reales; (R2) para F3-S, F3-D1 y F3-D2 (casos A y B de D-077), **clase, puntuación y las 15 probabilidades idénticas** (cadenas `repr`) entre la v1 y la v2; (R3) revisión visual de las capturas por la autora (encabezado y estado de verificación legibles; aviso de no validez diagnóstica visible sin desplazarse; panel izquierdo/derecho sin solapes; información metodológica accesible; sin recortes en pantalla completa y en una ventana de ~1366 × 768); (R4) `pytest tests/gui` sin fallos; (R5) la v1 no se elimina hasta el cierre de R9.
+- **Comandos de Windows** (misma raíz y `$A`, `$B` que en la sección 7 y en D-077):
+
+```powershell
+$env:PYTHONUTF8 = "1"
+$A = "data\processed\MMOTU_OTU_2D_experimental\train\images\1.JPG"; $B = "data\processed\MMOTU_OTU_2D_experimental\train\images\1417.JPG"
+py -3.13 -B -m src.gui.app_tk_v2 --imagen $A            # uso interactivo de la presentación v2
+# Evidencias de v1 y v2 con los MISMOS ejemplos (cada una en su directorio)
+py -3.13 -B -m src.gui.evidencia_funcional --autorizacion CONFIRMADO:D-076 --imagen-desarrollo $A --imagen-desarrollo $B --sufijo _ab
+py -3.13 -B -m src.gui.evidencia_funcional --autorizacion CONFIRMADO:D-078 --interfaz v2 --imagen-desarrollo $A --imagen-desarrollo $B 2>&1 | Tee-Object results/r9_gui/evidencia_funcional/D-078.log
+"exit=$LASTEXITCODE" | Tee-Object results/r9_gui/evidencia_funcional/D-078.exit
+# R2: comparación v1 frente a v2 (debe imprimir True en los tres casos)
+$v1 = Get-Content results/r9_gui/evidencia_funcional/D-076_ab/registro_pruebas_funcionales.json -Raw | ConvertFrom-Json
+$v2 = Get-Content results/r9_gui/evidencia_funcional/D-078/registro_pruebas_funcionales.json -Raw | ConvertFrom-Json
+foreach ($id in "F3-S","F3-D1","F3-D2") {
+  $x = ($v1.casos | Where-Object id -eq $id).clasificacion | ConvertTo-Json -Compress -Depth 6
+  $y = ($v2.casos | Where-Object id -eq $id).clasificacion | ConvertTo-Json -Compress -Depth 6
+  "{0}: {1}" -f $id, ($x -eq $y) }
+```
+
+- **Grad-CAM:** funcionalidad exploratoria adicional, **no** criterio de R9.1–R9.3; propuesta en `src/gui/propuesta_gradcam_r9_v1.md` (sin implementar).

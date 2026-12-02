@@ -1,0 +1,383 @@
+{
+  "autorizacion": "CONFIRMADO:D-078",
+  "capturas_reales": true,
+  "casos": [
+    {
+      "advertencias_entorno": [
+        "python: verificado con '3.10.12', este equipo '3.13.1'",
+        "torch: verificado con '2.5.1+cu121', este equipo '2.10.0+cpu'",
+        "torchvision: verificado con '0.20.1+cu121', este equipo '0.25.0+cpu'",
+        "numpy: verificado con '2.2.6', este equipo '2.3.3'"
+      ],
+      "captura": "p00_inicio.png",
+      "descripcion": "Inicio de la ventana con el sistema congelado verificado (15 checkpoints SHA-256 y declaración D-060)",
+      "esperado": "sistema verificado; Clasificar desactivado sin imagen",
+      "funcionalidad": "estado",
+      "id": "P00",
+      "observado": "estado: Sistema verificado: sistema_congelado_v1 (declaración D-060): DenseNet121 + A, 15 modelos, promedio simple. 15/15 checkpoints con SHA-256 co…; miembros=15; umbral=0.08456226376195748; Clasificar desactivado sin imagen",
+      "resultado": "superada"
+    },
+    {
+      "descripcion": "Clasificar sin imagen cargada",
+      "esperado": "mensaje claro y ningún resultado",
+      "funcionalidad": "gestión de errores",
+      "id": "E01",
+      "observado": "mensaje: «Primero cargue una imagen ecográfica.»; sin resultado",
+      "resultado": "superada"
+    },
+    {
+      "captura": "f1_f2_sintetica.png",
+      "descripcion": "Cargar una imagen PNG sintética válida",
+      "esperado": "imagen cargada; Clasificar habilitado",
+      "funcionalidad": "F1 cargar",
+      "id": "F1-S",
+      "imagen_sha256": "06ac8a4fa59e6c144317e5ee3f392eb9ac2cbbfed775423c40a4c5a90b50f027",
+      "observado": "cargada=True; sintetica_01.png · PNG · 512×384 px",
+      "resultado": "superada"
+    },
+    {
+      "descripcion": "Visualizar la imagen sintética con sus datos (archivo, formato, dimensiones)",
+      "esperado": "imagen en el lienzo y datos coherentes",
+      "funcionalidad": "F2 visualizar",
+      "id": "F2-S",
+      "observado": "imagen en el lienzo=True; datos: sintetica_01.png · PNG · 512×384 px; modo interno RGB",
+      "resultado": "superada"
+    },
+    {
+      "captura": "f3_sintetica.png",
+      "clasificacion": {
+        "advertencias_entorno": [
+          "python: verificado con '3.10.12', este equipo '3.13.1'",
+          "torch: verificado con '2.5.1+cu121', este equipo '2.10.0+cpu'",
+          "torchvision: verificado con '0.20.1+cu121', este equipo '0.25.0+cpu'",
+          "numpy: verificado con '2.2.6', este equipo '2.3.3'"
+        ],
+        "clase": "MALIGNO",
+        "n_miembros": 15,
+        "probabilidades_por_miembro": {
+          "densenet121__s42__f0": "0.27220794558525085",
+          "densenet121__s42__f1": "0.20983774960041046",
+          "densenet121__s42__f2": "0.19299638271331787",
+          "densenet121__s42__f3": "0.21615679562091827",
+          "densenet121__s42__f4": "0.08751588314771652",
+          "densenet121__s43__f0": "0.5306228995323181",
+          "densenet121__s43__f1": "0.901978075504303",
+          "densenet121__s43__f2": "0.5445443987846375",
+          "densenet121__s43__f3": "0.2996875047683716",
+          "densenet121__s43__f4": "0.42403557896614075",
+          "densenet121__s44__f0": "0.09846944361925125",
+          "densenet121__s44__f1": "0.10674704611301422",
+          "densenet121__s44__f2": "0.13630586862564087",
+          "densenet121__s44__f3": "0.06148047372698784",
+          "densenet121__s44__f4": "0.19264617562294006"
+        },
+        "puntuacion": "0.2850154814620813",
+        "regla": "p >= t_hat",
+        "umbral": "0.08456226376195748"
+      },
+      "comprobaciones": {
+        "forma_del_tensor": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "lote_de_una_imagen": true,
+        "mismo_tensor_en_los_quince": true,
+        "n_miembros": 15,
+        "probabilidades_en_rango": true,
+        "promedio_independiente_dif": 0.0,
+        "promedio_independiente_ok": true,
+        "quince_inferencias": true,
+        "quince_modelos_distintos": true,
+        "regla_mayor_o_igual": true,
+        "repetible_bit_a_bit": true,
+        "resultado_mostrado_en_la_ventana": true,
+        "tipo_del_tensor": "torch.float32",
+        "umbral_exacto": true,
+        "un_preprocesamiento": true
+      },
+      "descripcion": "Clasificar la imagen sintética con el sistema congelado (botón real, hilo de trabajo)",
+      "esperado": "clase, puntuación, umbral exacto y avisos; comprobaciones de F3",
+      "funcionalidad": "F3 clasificar",
+      "id": "F3-S",
+      "observado": "clase=MALIGNO; puntuación=0.285015; umbral=0.08456226376195748; n_miembros=15; comprobaciones de F3 todas superadas",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e02_error.png",
+      "descripcion": "Cargar no_existe.png (entrada inválida)",
+      "esperado": "mensaje con «no existe»; estado previo conservado; sin clasificación",
+      "funcionalidad": "gestión de errores",
+      "id": "E02",
+      "observado": "mensaje: «El archivo no existe o no es un archivo regular.»; la imagen anterior se conserva; Clasificar desactivado; sin resultado asociado al archivo inválido",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e03_error.png",
+      "descripcion": "Cargar notas.txt (entrada inválida)",
+      "esperado": "mensaje con «PNG o JPG»; estado previo conservado; sin clasificación",
+      "funcionalidad": "gestión de errores",
+      "id": "E03",
+      "observado": "mensaje: «Formato no admitido: solo se aceptan imágenes PNG o JPG.»; la imagen anterior se conserva; Clasificar desactivado; sin resultado asociado al archivo inválido",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e04_error.png",
+      "descripcion": "Cargar vacio.png (entrada inválida)",
+      "esperado": "mensaje con «vacío»; estado previo conservado; sin clasificación",
+      "funcionalidad": "gestión de errores",
+      "id": "E04",
+      "observado": "mensaje: «El archivo está vacío.»; la imagen anterior se conserva; Clasificar desactivado; sin resultado asociado al archivo inválido",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e05_error.png",
+      "descripcion": "Cargar corrupta.png (entrada inválida)",
+      "esperado": "mensaje con «dañado»; estado previo conservado; sin clasificación",
+      "funcionalidad": "gestión de errores",
+      "id": "E05",
+      "observado": "mensaje: «No se pudo leer el archivo como imagen: está dañado o no es una imagen válida.»; la imagen anterior se conserva; Clasificar desactivado; sin resultado asociado al archivo inválido",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e06_error.png",
+      "descripcion": "Cargar bmp_como_png.png (entrada inválida)",
+      "esperado": "mensaje con «PNG ni JPG»; estado previo conservado; sin clasificación",
+      "funcionalidad": "gestión de errores",
+      "id": "E06",
+      "observado": "mensaje: «Formato no admitido: el contenido del archivo no es PNG ni JPG.»; la imagen anterior se conserva; Clasificar desactivado; sin resultado asociado al archivo inválido",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e07_error.png",
+      "descripcion": "Cargar diminuta.png (entrada inválida)",
+      "esperado": "mensaje con «Dimensiones»; estado previo conservado; sin clasificación",
+      "funcionalidad": "gestión de errores",
+      "id": "E07",
+      "observado": "mensaje: «Dimensiones no admitidas (16×16): cada lado debe estar entre 32 y 8192 píxeles.»; la imagen anterior se conserva; Clasificar desactivado; sin resultado asociado al archivo inválido",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e08_error.png",
+      "descripcion": "Cargar sintetica_en_carpeta_test.png (entrada inválida)",
+      "esperado": "mensaje con ««test»»; estado previo conservado; sin clasificación",
+      "funcionalidad": "gestión de errores",
+      "id": "E08",
+      "observado": "mensaje: «Ruta rechazada: contiene un componente «test». Esta interfaz no abre imágenes del conjunto de prueba oficial.»; la imagen anterior se conserva; Clasificar desactivado; sin resultado asociado al archivo inválido",
+      "resultado": "superada"
+    },
+    {
+      "captura": "dev_f1_f2_01.png",
+      "descripcion": "Cargar una imagen de desarrollo (1.JPG) tras los errores (recuperación)",
+      "esperado": "imagen cargada; Clasificar habilitado",
+      "funcionalidad": "F1 cargar",
+      "id": "F1-D1",
+      "imagen_sha256": "1dbb74893c09b2deafccc692a786fbb6385936ecdd491bdf2c707e809a58bc17",
+      "observado": "cargada=True; 1.JPG · JPEG · 959×537 px",
+      "resultado": "superada"
+    },
+    {
+      "descripcion": "Visualizar la imagen de desarrollo 1.JPG",
+      "esperado": "imagen en el lienzo y datos coherentes",
+      "funcionalidad": "F2 visualizar",
+      "id": "F2-D1",
+      "observado": "imagen en el lienzo=True; datos: 1.JPG · JPEG · 959×537 px; modo interno RGB",
+      "resultado": "superada"
+    },
+    {
+      "captura": "dev_f3_01.png",
+      "clasificacion": {
+        "advertencias_entorno": [
+          "python: verificado con '3.10.12', este equipo '3.13.1'",
+          "torch: verificado con '2.5.1+cu121', este equipo '2.10.0+cpu'",
+          "torchvision: verificado con '0.20.1+cu121', este equipo '0.25.0+cpu'",
+          "numpy: verificado con '2.2.6', este equipo '2.3.3'"
+        ],
+        "clase": "BENIGNO",
+        "n_miembros": 15,
+        "probabilidades_por_miembro": {
+          "densenet121__s42__f0": "0.0018787956796586514",
+          "densenet121__s42__f1": "0.007025008089840412",
+          "densenet121__s42__f2": "0.002276393584907055",
+          "densenet121__s42__f3": "0.0055015357211232185",
+          "densenet121__s42__f4": "0.019006963819265366",
+          "densenet121__s43__f0": "0.014590275473892689",
+          "densenet121__s43__f1": "0.002148345112800598",
+          "densenet121__s43__f2": "0.004159167874604464",
+          "densenet121__s43__f3": "0.006576742045581341",
+          "densenet121__s43__f4": "0.0111019192263484",
+          "densenet121__s44__f0": "0.025264399126172066",
+          "densenet121__s44__f1": "0.02732287161052227",
+          "densenet121__s44__f2": "0.0016392391407862306",
+          "densenet121__s44__f3": "0.006683407351374626",
+          "densenet121__s44__f4": "0.005823260638862848"
+        },
+        "puntuacion": "0.009399888299716016",
+        "regla": "p >= t_hat",
+        "umbral": "0.08456226376195748"
+      },
+      "comprobaciones": {
+        "forma_del_tensor": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "lote_de_una_imagen": true,
+        "mismo_tensor_en_los_quince": true,
+        "n_miembros": 15,
+        "probabilidades_en_rango": true,
+        "promedio_independiente_dif": 0.0,
+        "promedio_independiente_ok": true,
+        "quince_inferencias": true,
+        "quince_modelos_distintos": true,
+        "regla_mayor_o_igual": true,
+        "repetible_bit_a_bit": true,
+        "resultado_mostrado_en_la_ventana": true,
+        "tensor_igual_a_la_ruta_de_g2_bit_a_bit": true,
+        "tipo_del_tensor": "torch.float32",
+        "umbral_exacto": true,
+        "un_preprocesamiento": true
+      },
+      "descripcion": "Clasificar la imagen de desarrollo 1.JPG (sin leer etiquetas ni calcular métricas)",
+      "esperado": "clase, puntuación, umbral exacto y avisos; comprobaciones de F3 y tensor igual al de G2",
+      "funcionalidad": "F3 clasificar",
+      "id": "F3-D1",
+      "observado": "clase=BENIGNO; puntuación=0.009400; umbral=0.08456226376195748; n_miembros=15; comprobaciones de F3 todas superadas",
+      "resultado": "superada"
+    },
+    {
+      "captura": "dev_f1_f2_02.png",
+      "descripcion": "Cargar una imagen de desarrollo (1417.JPG) tras los errores (recuperación)",
+      "esperado": "imagen cargada; Clasificar habilitado",
+      "funcionalidad": "F1 cargar",
+      "id": "F1-D2",
+      "imagen_sha256": "e8637ee3a341fac13a1e3468ff76cfb4856c0980a7a126428d28e02dbbe197b3",
+      "observado": "cargada=True; 1417.JPG · JPEG · 1071×633 px",
+      "resultado": "superada"
+    },
+    {
+      "descripcion": "Visualizar la imagen de desarrollo 1417.JPG",
+      "esperado": "imagen en el lienzo y datos coherentes",
+      "funcionalidad": "F2 visualizar",
+      "id": "F2-D2",
+      "observado": "imagen en el lienzo=True; datos: 1417.JPG · JPEG · 1071×633 px; modo interno RGB",
+      "resultado": "superada"
+    },
+    {
+      "captura": "dev_f3_02.png",
+      "clasificacion": {
+        "advertencias_entorno": [
+          "python: verificado con '3.10.12', este equipo '3.13.1'",
+          "torch: verificado con '2.5.1+cu121', este equipo '2.10.0+cpu'",
+          "torchvision: verificado con '0.20.1+cu121', este equipo '0.25.0+cpu'",
+          "numpy: verificado con '2.2.6', este equipo '2.3.3'"
+        ],
+        "clase": "MALIGNO",
+        "n_miembros": 15,
+        "probabilidades_por_miembro": {
+          "densenet121__s42__f0": "0.9998781681060791",
+          "densenet121__s42__f1": "0.977811336517334",
+          "densenet121__s42__f2": "0.9804598093032837",
+          "densenet121__s42__f3": "0.9973974227905273",
+          "densenet121__s42__f4": "0.9985432624816895",
+          "densenet121__s43__f0": "0.9989376664161682",
+          "densenet121__s43__f1": "0.9999555349349976",
+          "densenet121__s43__f2": "0.6225680112838745",
+          "densenet121__s43__f3": "0.9991928935050964",
+          "densenet121__s43__f4": "0.9988828301429749",
+          "densenet121__s44__f0": "0.9660802483558655",
+          "densenet121__s44__f1": "0.9598088264465332",
+          "densenet121__s44__f2": "0.3443458378314972",
+          "densenet121__s44__f3": "0.9990565180778503",
+          "densenet121__s44__f4": "0.9988665580749512"
+        },
+        "puntuacion": "0.9227856616179149",
+        "regla": "p >= t_hat",
+        "umbral": "0.08456226376195748"
+      },
+      "comprobaciones": {
+        "forma_del_tensor": [
+          1,
+          3,
+          224,
+          224
+        ],
+        "lote_de_una_imagen": true,
+        "mismo_tensor_en_los_quince": true,
+        "n_miembros": 15,
+        "probabilidades_en_rango": true,
+        "promedio_independiente_dif": 0.0,
+        "promedio_independiente_ok": true,
+        "quince_inferencias": true,
+        "quince_modelos_distintos": true,
+        "regla_mayor_o_igual": true,
+        "repetible_bit_a_bit": true,
+        "resultado_mostrado_en_la_ventana": true,
+        "tensor_igual_a_la_ruta_de_g2_bit_a_bit": true,
+        "tipo_del_tensor": "torch.float32",
+        "umbral_exacto": true,
+        "un_preprocesamiento": true
+      },
+      "descripcion": "Clasificar la imagen de desarrollo 1417.JPG (sin leer etiquetas ni calcular métricas)",
+      "esperado": "clase, puntuación, umbral exacto y avisos; comprobaciones de F3 y tensor igual al de G2",
+      "funcionalidad": "F3 clasificar",
+      "id": "F3-D2",
+      "observado": "clase=MALIGNO; puntuación=0.922786; umbral=0.08456226376195748; n_miembros=15; comprobaciones de F3 todas superadas",
+      "resultado": "superada"
+    },
+    {
+      "captura": "e10_modo_demostracion.png",
+      "descripcion": "Sistema no disponible (verificación fallida real): visualizar sí, clasificar no, sin resultados simulados",
+      "esperado": "«Modo demostración: modelo no disponible»",
+      "funcionalidad": "modo demostración",
+      "id": "E10",
+      "observado": "Modo demostración: modelo no disponible; la imagen se visualiza (cargada=True); Clasificar desactivado; sin resultados simulados; motivo: GuardError: falta la declaración versionada",
+      "resultado": "superada"
+    },
+    {
+      "captura": "p99_avisos_final.png",
+      "descripcion": "Avisos de alcance, puntuación, nota numérica y rendimiento visibles en la ventana",
+      "esperado": "todos los avisos presentes",
+      "funcionalidad": "avisos",
+      "id": "P99",
+      "observado": "6 avisos en la ventana (incluye la nota numérica y el aviso de no uso clínico): True",
+      "resultado": "superada"
+    }
+  ],
+  "entorno": {
+    "advertencias_entorno": [
+      "python: verificado con '3.10.12', este equipo '3.13.1'",
+      "torch: verificado con '2.5.1+cu121', este equipo '2.10.0+cpu'",
+      "torchvision: verificado con '0.20.1+cu121', este equipo '0.25.0+cpu'",
+      "numpy: verificado con '2.2.6', este equipo '2.3.3'"
+    ],
+    "dispositivo": "cpu",
+    "numpy": "2.3.3",
+    "python": "3.13.1",
+    "sistema_operativo": "Windows-11-10.0.26200-SP0",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu"
+  },
+  "fecha": "2026-11-23T17:48:00Z",
+  "imagen_sintetica": "sintetica_01.png (generada; no clínica)",
+  "imagenes_desarrollo": [
+    "data/processed/MMOTU_OTU_2D_experimental/train/images/1.JPG",
+    "data/processed/MMOTU_OTU_2D_experimental/train/images/1417.JPG"
+  ],
+  "n_miembros": 15,
+  "nota": "sin etiquetas, sin métricas de clasificación, sin comparación con el OOF ni con la tolerancia de D-072, sin test; las imágenes de desarrollo fueron vistas en entrenamiento por 12 de los 15 modelos: la clase mostrada no es evidencia de desempeño",
+  "pantalla": {
+    "alto": 1080,
+    "ancho": 1920
+  },
+  "presentacion": "v2",
+  "sha256_declaracion": "2dd79df4815b676e1bfe5c880ebb1040548bf57d21de3bbf91652842a8598cf1",
+  "sistema": "sistema_congelado_v1 (declaración D-060): DenseNet121 + A, 15 modelos, promedio simple",
+  "superados": 20,
+  "todos_superados": true,
+  "total": 20,
+  "umbral": "0.08456226376195748",
+  "version_interfaz": "r9_gui_v1"
+}
