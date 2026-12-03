@@ -1,6 +1,6 @@
 # R6 - Selección de la configuración de entrada: notebook vigente
 
-**Estado: notebook 01 (original) implementado, con su versión ejecutada en Falcon pendiente de versionar y revisar; notebook 02 (complementario: selección con tres semillas) implementado, pendiente de ejecución y revisión en Falcon.** La interpretación del notebook se contrasta con los datos al ejecutarlo (celda de lecturas de la sección 6) y se detiene si algún artefacto o cifra documentada no coincide.
+**Estado: notebook 01 (original) y notebook 02 (complementario: selección con tres semillas) ejecutados en Falcon y validados; las versiones con salidas están versionadas (commit `98ef2f0`).** La interpretación del notebook se contrasta con los datos al ejecutarlo (celda de lecturas de la sección 6) y se detiene si algún artefacto o cifra documentada no coincide.
 
 Esta carpeta documenta, con el protocolo experimental vigente, el Resultado 6 del informe: la elección de la combinación **arquitectura × representación de entrada** que R7 toma como punto de partida, a partir de las evidencias de R4 (ResNet50, DenseNet121 y ConvNeXt-Tiny con imagen completa, tres semillas) y de R5 (representaciones A, B-híbrida y C con la semilla 42), sobre las 820 imágenes elegibles de desarrollo (782 no malignas y 38 malignas) y la partición provisional `phash_le8_v1`.
 
