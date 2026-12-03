@@ -1,0 +1,30 @@
+{
+  "esquema": "congelamiento_e0_e2_v1/1",
+  "git_head_al_declarar": "080ed50d57ec81d8a0cbaef7adf689b5fba4b478",
+  "nota": "declaración de la autora; el protocolo se considera congelado cuando este archivo está versionado y verificado",
+  "protocolo": "post_informe_e0_e2_v1",
+  "sha256_bytes_archivo": {
+    "configs/experimental_post_informe/e0_e2_v1.json": "16128b57c88f12827727f9ee447bb1e43d10f9f706562b80ece8dc487818b6dd",
+    "configs/experimental_post_informe/protocolo_e0_e2_v1.md": "270a459c1fbeaf8680ba1587d0200355722903f4b9b3f6c9f3f692f0512cbfce",
+    "configs/r4_v2/referencia_pesos_preentrenados_v1.json": "1689195f030622ce473f3afd2bd1e107a72d45a71e16ef7464be3f0932cde074",
+    "src/classification/dataloader.py": "f5f3520d055a71948b16bdda5e7a3515fed3819fd8fa438a931e775bdc8f735c",
+    "src/classification/evaluate.py": "aa49dab3aa1fe0c41f4ff7c99915dedeefbd7208cd3d6e593cb7eed8deed0b48",
+    "src/classification/models.py": "012ff2572e510cda4b2af28b174fdaa704d1d2bbf2fefbe5d58d9749ab74d5cd",
+    "src/classification/train.py": "8236c6359698e5744567484ae68f369e0b041c0a207abc8c8a3d9c8b0fa6885a",
+    "src/classification/transforms.py": "b5a7d3b3d210cbfac28b3b634c23b4c66868cffb2b88b3d944bde9b32bac270c",
+    "src/experimental_post_informe/comun.py": "c52c12698c12248bca250df8903dd0c4522ce197b169277544dd96833b1dad01",
+    "src/experimental_post_informe/entrenamiento/__init__.py": "bfe01f4406525b199a1032f7270d08987652766ca40ffbf3b8b44d50aa1ced9f",
+    "src/experimental_post_informe/entrenamiento/analisis_e.py": "97178a9432b9054aaeb07f5ada842634ae989bd9bb37ab1425e6258e52e8ac61",
+    "src/experimental_post_informe/entrenamiento/ejecutar_e.py": "7cf74d6e132c956b614ef9ef6aedc7afc4e9a7c8d8997960e06343b0fb280cfd",
+    "src/experimental_post_informe/entrenamiento/entrenador.py": "002e5cca684a6b2b775a4c70d1db162f68a5cc3e97f6284aef44fd830e2d66bc",
+    "src/experimental_post_informe/entrenamiento/integridad.py": "f97dd05483356c4099a20204d25e3ce9c5a52fa176df8577dcc4e84295759eee",
+    "src/experimental_post_informe/entrenamiento/libro_mayor.py": "e5e4086f2a46004c091200fa87135a05f2cf7fd9c3802ead5756cf20ed93e96c",
+    "src/experimental_post_informe/entrenamiento/muestreador.py": "5e4225832203c49fda2bd80fdbb27659adc7d5abb52a89ebd5e80a4cce54cb09",
+    "src/experimental_post_informe/entrenamiento/particion_interna.py": "c6b12b5bf6bc91bbe7e72a90d416c05397c77a45a5d77352b7d79d7591b1f325",
+    "src/experimental_post_informe/entrenamiento/receta.py": "be5047b5c7eb06020807af3d6b428410d16db664f4fdf50e3798f6d2f9ee983d",
+    "src/r4_v2/bootstrap.py": "f21ab9cc018796d3591ed1b72a71d7ceb77447dd424b9306274bbfbcf7fc521a",
+    "src/r4_v2/dataset_lesiones.py": "ff514feb56a2d41314518c0a13ec7a0254aa9aa2054a1c2ddb4ffe1238614aec",
+    "src/r4_v2/metricas.py": "a11fc93ebc19d3c9cb78a76547ee8319a35662ed0a9b2a58c249eb9de461a8e5",
+    "src/r4_v2/pesos.py": "ccb2a2be4139ad599cb5c0ecd96477af8988a28b6835c9513029b0b609139b63"
+  }
+}
