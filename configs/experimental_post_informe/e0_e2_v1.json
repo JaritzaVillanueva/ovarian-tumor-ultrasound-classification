@@ -1,0 +1,22 @@
+{
+  "esquema": "post_informe_e0_e2_v1_config/1",
+  "estado": "PROPUESTA; no congelada ni autorizada; se congela por commit y SHA-256 antes de la primera corrida",
+  "leyenda": "fase exploratoria posterior al informe entregado; mapeo v2; partición provisional phash_le8_v1; solo desarrollo; no confirmatoria; no modifica D-060",
+  "particion": {"ruta": "configs/splits/v2_auto/cv_folds_phash_le8_v1.csv", "sha256_bytes_archivo": "b28badc4181fb0068f1e6ae47567ab69368bfb81bdd18542b128a8e48e5a145e"},
+  "diseno": {"arquitectura": "densenet121", "condicion": "A", "folds_externos": [0, 1, 2, 3, 4], "fold_interno": "(k + 1) mod 5", "semillas": [42, 43, 44],
+             "configuraciones": ["E0", "E1", "E2"], "corridas_completas": 45, "humo": 1, "intentos_planificados": 46, "reintentos_automaticos": false},
+  "receta_comun": {"optimizer": "AdamW", "learning_rate_pico": 0.0001, "weight_decay": 0.0001, "batch_size": 32, "pasos_por_epoca": 16, "epocas_max": 20, "use_amp": true,
+                   "image_size": 224, "aumento": "standard", "pretrained": true, "freeze_backbone": false,
+                   "seleccion": {"metrica": "val_interna_cross_entropy_sin_ponderar", "checkpoint": "minimo_estricto_primera_epoca_en_empate", "early_stopping": {"paciencia": 5, "min_delta": 0.001}},
+                   "prediccion_externa": "una sola vez, con el checkpoint elegido, en FP32"},
+  "E0": {"pesos_clase": "total / (2 * n_c) con el conjunto de entrenamiento", "lotes": "shuffle aleatorio; ultimo lote parcial (12 imagenes)", "scheduler": null},
+  "E1": {"pesos_clase": "igual que E0", "lotes": "igual que E0", "scheduler": {"tipo": "warmup_cosine", "actualizacion": "por paso", "warmup_epocas": 1, "warmup_pasos": 16, "cosine_epocas": 19, "cosine_pasos": 304, "pasos_totales": 320, "lr_pico": 0.0001, "lr_min": 0.000001, "formula": "paso 1-based s; s<=16: lr=lr_pico*s/16 (primer LR 6.25e-6); s>16: q=(s-17)/303, lr=lr_min+(lr_pico-lr_min)*0.5*(1+cos(pi*q)) (paso 17 = lr_pico, paso 320 = lr_min); el LR del paso s se fija ANTES de optimizer.step() del paso s; el scheduler avanza por paso, no por epoca; no interactua con early stopping (la parada solo trunca la trayectoria)"}},
+  "E2": {"pesos_clase": {"w0": 0.5714285714285714, "w1": 4.0, "razon": 7}, "scheduler": null,
+         "muestreador": {"positivas_por_lote": 4, "negativas_por_lote": 28, "lotes_por_epoca": 16, "negativas": "permutacion nueva por epoca, sin reemplazo", "positivas": "permutaciones completas consecutivas (ciclos), 64 posiciones por epoca",
+                         "generador": "numpy SeedSequence([semilla, epoca]); en cada ciclo de positivas se reordena el limite para evitar duplicados dentro del lote", "ultimo_lote": "no hay lote parcial", "aumentacion": "independiente en cada aparicion"}},
+  "analisis": {"bootstrap": {"unidad": "group_id", "n_remuestreos": 10000, "semilla": 20261121, "estratificado_primario": true, "nivel": 0.95, "multiplicidad": 2, "nivel_ajustado": 0.975},
+               "contraste_principal": "delta AP del ensamble OOF de 3 semillas frente a E0", "contrastes": ["E1 - E0", "E2 - E0"],
+               "umbrales_propuestos": {"delta_ap_descriptivo": 0.03, "delta_roc_auc_minimo": -0.02, "tolerancia_positivas_detectadas": 2, "costo_maximo_relativo": 1.5, "folds_positivos_minimo": 4, "semillas_positivas_minimo": 2}},
+  "libro_mayor": "results/experimental_post_informe/e0_e2_v1/libro_mayor.jsonl",
+  "salida": "results/experimental_post_informe/e0_e2_v1/"
+}

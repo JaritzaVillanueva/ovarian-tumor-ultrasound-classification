@@ -47,6 +47,7 @@ class Particion:
     clase_original: np.ndarray
     sha256: str
     problemas: list = field(default_factory=list)       # hallazgos bloqueantes de N1 sobre la partición
+    filas: list = field(default_factory=list)           # dicts con image_id, image_name, image_path, e1_split, label_v2, fold, group_id
 
     @property
     def pos(self):
@@ -107,7 +108,9 @@ def cargar_particion(path, *, sha256_esperado=None, esperado=None, raiz=None) ->
         for k in FOLDS:
             if int(y[fold == k].sum()) < esperado.get("minimo_positivas_por_fold", 0):
                 prob.append(f"fold {k} con menos de {esperado['minimo_positivas_por_fold']} positivas")
-    return Particion(ids, y, fold, group, clase, sha, prob)
+    filas_d = [{"image_id": i, "image_name": r["image_name"].strip(), "image_path": r["image_path"].strip(), "e1_split": r["e1_split"],
+                "label_v2": int(yy), "fold": int(k), "group_id": g} for i, r, yy, k, g in zip(ids, filas, y.tolist(), fold.tolist(), group)]
+    return Particion(ids, y, fold, group, clase, sha, prob, filas_d)
 
 
 # ---------------------------------------------------------------- corridas
