@@ -1,6 +1,6 @@
 # R7 - Optimización de la configuración seleccionada y punto de operación: notebooks vigentes
 
-**Estado: cuatro notebooks implementados, sin salidas; pendientes de ejecución y revisión en Falcon.** Las interpretaciones se contrastan con los datos al ejecutarlos (celdas de lecturas de cada notebook) y cada notebook se detiene si un artefacto o una cifra documentada no coincide.
+**Estado: cuatro notebooks ejecutados en Falcon por la autora y validados; las versiones con salidas están versionadas (commit `33d3c71`; implementación inicial sin salidas en `bf7501b`).** Las interpretaciones se contrastan con los datos al ejecutarlos (celdas de lecturas de cada notebook) y cada notebook se detiene si un artefacto o una cifra documentada no coincide. La conformidad académica del asesor sigue PENDIENTE.
 
 Esta carpeta documenta, con el protocolo experimental vigente (mapeo v2, 820 imágenes elegibles: 782 no malignas y 38 malignas; partición provisional `phash_le8_v1`), el Resultado 7 del informe: la optimización de **DenseNet121 con imagen completa (A)**, la configuración que eligió R6 (ratificada después por la ampliación D-079, que no la modificó), con las estrategias de pérdida **S1** (pesos de clase atenuados con un exponente α) y **S2** (pérdida focal con parámetro γ), y el análisis del **ensamble**, del **umbral** y del **sistema final provisional**.
 
@@ -51,9 +51,9 @@ Rutas relativas a la raíz del repositorio; los resultados residen en Falcon y n
 
 Los checkpoints `*.pth` y los artefactos de R8 **no se utilizan**.
 
-## Ejecución y verificación (Falcon)
+## Reejecución y verificación (Falcon)
 
-Desde la raíz del repositorio, con `ovarian_cnn_env`. Las salidas ejecutadas se guardan **fuera** del repositorio y no sobrescriben los notebooks.
+Los notebooks ya fueron ejecutados y validados; este bloque solo sirve para **reejecutarlos** (por ejemplo, tras sincronizar nuevos artefactos). Desde la raíz del repositorio, con `ovarian_cnn_env`. Las salidas de una reejecución se guardan **fuera** del repositorio y no sobrescriben los notebooks versionados.
 
 ```bash
 git rev-parse HEAD && git status --short
@@ -64,7 +64,7 @@ done
 git status --short   # debe seguir igual que al inicio
 ```
 
-Convención de salidas del repositorio (ver `notebooks/README.md`): los notebooks se entregan **sin salidas**; las versiones ejecutadas y revisadas en Falcon se versionarán con sus resultados.
+Convención de salidas del repositorio (ver `notebooks/README.md`): los notebooks se entregan sin salidas y, tras ejecutarse y revisarse en Falcon, se versionan con ellas (estado actual de esta carpeta).
 
 ## Relación con los notebooks históricos
 

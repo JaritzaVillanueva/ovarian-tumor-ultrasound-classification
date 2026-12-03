@@ -1,6 +1,6 @@
 # R8 - Evaluación final única del sistema congelado: notebooks vigentes
 
-**Estado: tres notebooks implementados, sin salidas almacenadas; pendientes de ejecución y revisión en Falcon por la autora.** Cada notebook se detiene si un artefacto o una cifra documentada no coincide con los archivos (`REGISTRO_ESTRICTO`, `LECTURA_ESTRICTA`). La conformidad académica del asesor sigue **PENDIENTE** y estos notebooks no la otorgan.
+**Estado: tres notebooks ejecutados en Falcon por la autora y validados; las versiones con salidas están versionadas (commit `ed8fc41`; implementación inicial sin salidas en `6853d50`).** En las salidas versionadas todos los contrastes con las cifras documentadas coinciden (nb 01: 109 de 109; nb 02: 79 de 79; nb 03: 18 de 18), todas las lecturas figuran como respaldadas y no hay errores. Cada notebook se detiene si un artefacto o una cifra documentada no coincide con los archivos (`REGISTRO_ESTRICTO`, `LECTURA_ESTRICTA`). La conformidad académica del asesor sigue **PENDIENTE** y estos notebooks no la otorgan.
 
 Esta carpeta documenta y verifica la evaluación final **ya ejecutada una sola vez** (mapeo v2; partición provisional `phash_le8_v1`) del sistema congelado `sistema_congelado_v1` (DenseNet121-A; 15 checkpoints = 3 semillas × 5 pliegues; promedio simple; regla `p >= t̂`, `t̂ = 0.08456226376195748`) sobre la partición oficial de prueba: 382 imágenes elegibles (367 no malignas y 15 malignas) y 87 normales excluidas.
 
@@ -16,7 +16,7 @@ Los notebooks **no** acceden a imágenes, máscaras, etiquetas individuales ni p
 | 02 | `02_resultados_finales_y_cierre_de_indicadores.ipynb` | Resultados finales con verificación de hashes y esquemas, igualdad CSV = JSON y coherencia interna (intervalos de Clopper-Pearson recalculados en forma cerrada); tablas de resultados y matrices de confusión; **efecto del punto de operación** (mismo sistema a 0.5 y a `t̂`) con figura de defensa; AP y ROC-AUC frente a la referencia teórica de prevalencia; insuficiencia de la exactitud; mejora de desarrollo de R7 (intervalos ordinarios y ajustados por multiplicidad); S\* = 0.90 como objetivo exploratorio (no alcanzado) y lecturas contrastadas; estado de R8.1 a R8.4 |
 | 03 | `03_limitaciones_alertas_e_indicadores.ipynb` | Limitaciones verificadas contra el protocolo, la declaración y los resultados; matriz de alertas A1-A9; verificación literal de la redacción oficial R8.1-R8.4 y estado en tres planos (cumplimiento experimental, limitaciones, conformidad académica); correspondencia informe ↔ fuentes; cambios propuestos al informe [P]; preguntas probables del jurado; trabajo futuro |
 
-## Resultados reportados y confirmados por la autora [R] (los vuelve a comprobar el notebook 02)
+## Resultados reportados por la autora [R] y contrastados con los agregados por el notebook 02 ejecutado
 
 - **Integridad:** ejecución completada y reporte aceptado; sin invalidación de integridad ni diferencias entre inicio y fin; bloqueo de segunda ejecución presente; 15 miembros; solapamiento de identificadores con desarrollo = 0.
 - **Discriminación:** AP 0.598350 [0.369476; 0.829218]; ROC-AUC 0.882470 [0.784918; 0.964396] (bootstrap percentil estratificado por imagen, B = 10000, semilla 20261123). La **prevalencia de 3.93 %** es la referencia teórica de AP de un clasificador no discriminativo (no es un modelo competidor).
@@ -34,7 +34,7 @@ Redacción oficial leída y coincidente en el protocolo (`iov_originales`), la v
 | Indicador | Cumplimiento experimental | Limitaciones y estado | Conformidad académica |
 |---|---|---|---|
 | R8.1 · «Las decisiones de selección y optimización se encuentran cerradas antes de realizar la evaluación final.» | Congelamiento documentado y cronología verificable (notebook 01) | Informe v10: «Parcialmente demostrado». La ratificación de R6 con tres semillas (D-079, D-081, D-082) es **posterior** a R8 y no es un congelamiento previo | PENDIENTE |
-| R8.2 · «Se reportan AP, AUC-ROC, sensibilidad y especificidad como métricas de evaluación final.» | Las cuatro métricas reportadas y contrastadas con los archivos (notebook 02) | Informe v10: «Cumplido; el contraste de resultados con las cifras reportadas queda pendiente de la sincronización local» (se resuelve al ejecutar el notebook 02). VPP sin IC | PENDIENTE |
+| R8.2 · «Se reportan AP, AUC-ROC, sensibilidad y especificidad como métricas de evaluación final.» | Las cuatro métricas reportadas y contrastadas con los archivos (notebook 02) | Informe v10: «Cumplido; el contraste de resultados con las cifras reportadas queda pendiente de la sincronización local» (resuelto por el notebook 02 ejecutado: cifras, hashes y esquemas coinciden). VPP sin IC | PENDIENTE |
 | R8.3 · «Las métricas se acompañan de intervalos de confianza del 95 % según el procedimiento estadístico establecido.» | Bootstrap percentil estratificado (AP, ROC-AUC) y Clopper-Pearson (sensibilidad, especificidad) | Informe v10: «Cumplido, con intervalos muy amplios por las 15 imágenes malignas». IC por imagen, sin identificadores de paciente | PENDIENTE |
 | R8.4 · «Se declara el uso previo del conjunto de prueba en las pruebas preliminares y se reportan las métricas finales una sola vez con la configuración congelada.» | Declaración de usos previos y ejecución única con bloqueo | Informe v10: «Cumplido». No es una confirmación independiente en sentido estricto | PENDIENTE |
 
@@ -52,9 +52,9 @@ Rutas relativas a la raíz del repositorio. Los reportes agregados de R8 residen
 
 Los checkpoints `*.pth`, las puntuaciones por imagen y el conjunto de prueba **no se utilizan**.
 
-## Ejecución y verificación (Falcon)
+## Reejecución y verificación (Falcon)
 
-Desde la raíz del repositorio, con `ovarian_cnn_env`, tras sincronizar el código y los cinco reportes agregados de R8. Las salidas se guardan **fuera** del repositorio.
+Los notebooks ya fueron ejecutados y validados; este bloque solo sirve para **reejecutarlos**. Desde la raíz del repositorio, con `ovarian_cnn_env`, tras sincronizar el código y los cinco reportes agregados de R8. Las salidas de una reejecución se guardan **fuera** del repositorio y no sobrescriben los notebooks versionados.
 
 ```bash
 git rev-parse HEAD && git status --short
@@ -68,7 +68,7 @@ git status --short   # debe seguir igual que al inicio
 
 **Figuras para la sustentación (opcional).** Cambiar `EXPORTAR_FIGURAS = True` en la celda de configuración de `02_...` y fijar `DIR_FIGURAS` **fuera del repositorio**; se guardan PNG (300 dpi) y PDF, entre ellas `r8_fig1_efecto_del_punto_de_operacion`. El notebook no imprime rutas.
 
-**Nota.** Las verificaciones de hashes y cronología del notebook 01 requieren que el clon de Falcon contenga el historial de Git (commits `009f1bb` a `cc4dbe9`). Convención de salidas del repositorio (ver `notebooks/README.md`): los notebooks se entregan sin salidas y, tras ejecutarse y revisarse en Falcon, se versionan con ellas.
+**Nota.** Las verificaciones de hashes y cronología del notebook 01 requieren que el clon de Falcon contenga el historial de Git (commits `009f1bb` a `cc4dbe9`). Convención de salidas del repositorio (ver `notebooks/README.md`): los notebooks se entregan sin salidas y, tras ejecutarse y revisarse en Falcon, se versionan con ellas (estado actual de esta carpeta).
 
 ## Limitaciones declaradas
 
