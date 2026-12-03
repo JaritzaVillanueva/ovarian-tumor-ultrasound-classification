@@ -1,0 +1,24 @@
+{
+  "esquema": "post_informe_n1_n4_v1_config/1",
+  "estudio": "post_informe_n1_n4_v1",
+  "leyenda": "ampliación exploratoria posterior al informe entregado; mapeo v2; partición provisional phash_le8_v1; solo desarrollo; no confirmatoria; no modifica el sistema congelado D-060",
+  "estado": "preespecificada antes de ejecutar; la autora puede versionarla y congelarla; cualquier cambio posterior debe documentarse",
+  "particion": {
+    "ruta": "configs/splits/v2_auto/cv_folds_phash_le8_v1.csv",
+    "sha256_bytes_archivo": "b28badc4181fb0068f1e6ae47567ab69368bfb81bdd18542b128a8e48e5a145e",
+    "esperado": {"n_filas": 820, "n_negativas": 782, "n_positivas": 38, "minimo_positivas_por_fold": 4}
+  },
+  "raiz_completa": "results/r4_v2/phash_le8_v1/g2_baseline_v1/completa",
+  "bootstrap": {"n_remuestreos": 10000, "semilla": 20261121, "nivel": 0.95, "unidad": "group_id", "estratificado_primario": true},
+  "n2": {
+    "referencia": "densenet121",
+    "contraste_primario": "D+R+C - D",
+    "contrastes_secundarios": ["D+R - D", "D+C - D"],
+    "contrastes_exploratorios": ["R - D", "C - D", "R+C - D"],
+    "familia_multiplicidad": 3,
+    "criterio_exploratorio": "delta AP > 0; delta AP > 0 en >= 4 de 5 folds y >= 2 de 3 semillas; limite inferior del IC ajustado (estratificado y no estratificado) > 0; delta ROC-AUC >= -0.02"
+  },
+  "n3": {"especificidades": [0.90, 0.95, 0.99]},
+  "n4": {"epocas_fijas": [4, 6, 8, 10], "primario": "perdida_sin_ponderar_min"},
+  "salida": "results/experimental_post_informe/<id_ejecucion>/{n1_integridad,n2_ensambles,n3_complementariedad,n4_trayectorias}"
+}
