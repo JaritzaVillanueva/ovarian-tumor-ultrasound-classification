@@ -1,6 +1,6 @@
 # R5 - Representaciones de entrada: notebooks vigentes
 
-**Estado: cerrado.** Los seis notebooks se ejecutaron y revisaron en Falcon con las evidencias experimentales reales, y sus versiones ejecutadas se versionan con sus resultados. Las interpretaciones se redactaron solo con esos resultados.
+**Estado: cerrado.** Los seis notebooks se ejecutaron y revisaron en Falcon con las evidencias experimentales reales, y sus versiones ejecutadas se versionan con sus resultados. Las interpretaciones se redactaron solo con esos resultados. Se añadió el notebook **complementario 07** (ampliación a tres semillas, D-079 y D-081; retrospectiva); los seis originales se conservan intactos.
 
 Esta carpeta documenta, con el protocolo experimental vigente, el Resultado 5 del informe: la segmentación U-Net fuera de pliegue (OOF), la generación de regiones de interés (ROI) y la comparación de tres representaciones de entrada para clasificar tumores ováricos (no malignos frente a malignos) en ecografía 2D, con las 820 imágenes elegibles de desarrollo (782 no malignas y 38 malignas) y la partición `phash_le8_v1`:
 
@@ -20,6 +20,9 @@ Los notebooks **consumen evidencias ya generadas** en Falcon: no entrenan, no re
 | 04 | `04_generacion_y_verificacion_roi.ipynb` | Procedimiento de generación de los ROI (lectura estática de `roi.py`); verificación de los 1640 recortes con una reconstrucción **independiente** de cajas, recortes y cobertura, en memoria; cobertura con y sin fallback; casos con cobertura < 0.5; tamaño de recortes; ejemplos A, B-híbrida y C sobre una misma imagen |
 | 05 | `05_comparacion_representaciones.ipynb` | A, B-híbrida y C con la **semilla común 42**: ejecuciones válidas, comparabilidad, integridad del reporte oficial, curvas de entrenamiento, métricas con IC oficiales, ΔAP oficiales, curvas ROC y PR, matrices de confusión, AP por pliegue |
 | 06 | `06_analisis_errores.ipynb` | Análisis exploratorio de errores entre A, B-híbrida y C: matrices de transición, patrones, errores compartidos, relación descriptiva con Dice, IoU, cobertura y fallback, casos difíciles de R4 y ejemplos con reglas deterministas |
+| 07 | `07_comparacion_abc_ampliada.ipynb` · **complementario** | Ampliación retrospectiva (D-079 y D-081): A, B-híbrida y C con las semillas 42, 43 y 44. Fuentes, cronología e integridad (reportes aceptados, evidencias originales y de D-079 intactas); las 135 ejecuciones válidas; AP medio y por semilla, ROC-AUC, sensibilidad y especificidad descriptivas; contrastes B−A, C−A y C−B con IC95 oficiales e identidad C−A = (C−B) + (B−A); recálculo desde las predicciones y curvas ROC/PR; contraste con el reporte original (semilla 42); interpretación, indicadores y limitaciones |
+
+Los notebooks **01 a 06** son los **originales** (semilla común 42, ejecutados y revisados en Falcon); el **07** es **complementario** y no los sustituye ni modifica.
 
 ## Cierre de R5 y verificaciones registradas
 
@@ -40,6 +43,43 @@ AP fuera de pliegue con la **semilla 42** (detalle, intervalos y cautelas en el 
 | ConvNeXt-Tiny | 0.4294 | 0.2186 | 0.3921 |
 
 B-híbrida obtiene un AP menor que A en las tres arquitecturas y C no muestra una mejora concluyente sobre A. Son resultados condicionales a la semilla 42 (B-híbrida y C tienen una sola semilla); no equivalen a superioridad estadística ni a una selección: la selección de la configuración corresponde a R6 (`../R6_seleccion_configuracion/`).
+
+## Ampliación complementaria: A, B-híbrida y C con tres semillas (D-079 y D-081; retrospectiva)
+
+Los notebooks **01 a 06 son los originales** (semilla común 42) y **se conservan intactos**. El notebook **07** (`07_comparacion_abc_ampliada.ipynb`) es **complementario**: completa el diseño para que las **nueve combinaciones** condición × arquitectura dispongan de las semillas 42, 43 y 44 bajo la misma receta, partición y recortes. No sustituye al notebook 05 ni a `reporte_condiciones/`.
+
+**Cronología (retrospectiva).** Las ampliaciones se decidieron el **2 de diciembre de 2026, después de R6, R7 y de la evaluación final única de R8** (23 de noviembre de 2026), conociendo los resultados originales; D-079 amplió B-híbrida (semillas 43 y 44) y D-081 amplió C. Su motivo fue completar el diseño experimental; no modificaron ninguna decisión: **la selección de R6, R7, R8, R9 y el sistema congelado no cambian**. No se consultó el conjunto de prueba ni se reentrenó el U-Net. **C sigue siendo una condición experimental de referencia** (máscara de referencia al evaluar; no desplegable).
+
+**Dónde están las corridas.** Para no alterar la evidencia original (y porque el notebook 05 exige solo la semilla 42 en `g3b_condiciones_v1/{B_hibrida,C}/completa/`), las corridas nuevas están en raíces propias: `results/r5_v2/phash_le8_v1/g3b_condiciones_b3sem_v1/` (B-híbrida, D-079) y `…/g3b_condiciones_c3sem_v1/` (C, D-081), con los reportes `reporte_condiciones_b3sem_v1/` y `reporte_condiciones_abc3sem_v1/`. Las carpetas originales conservan solo la semilla 42.
+
+**Verificaciones reportadas por la autora [R] tras D-079 y D-081** (las vuelve a comprobar el notebook 07 con los artefactos reales): **45 corridas válidas de A, 45 de B-híbrida y 45 de C (135 en total)**; nueve combinaciones con las semillas 42, 43 y 44 y cinco pliegues; evidencias originales y de D-079 **intactas según SHA-256**; reportes complementarios **aceptados**; identidad C−A = (C−B) + (B−A) verificada (residuo máximo por remuestreo 5.551 × 10⁻¹⁷).
+
+AP medio entre las tres semillas (detalle por semilla, ROC-AUC, sensibilidad y especificidad con 0.5, intervalos y curvas en el notebook 07):
+
+| | A | B-híbrida | C |
+|---|---:|---:|---:|
+| ResNet50 | 0.554171 | 0.340214 | 0.471451 |
+| DenseNet121 | 0.611978 | 0.355678 | 0.576698 |
+| ConvNeXt-Tiny | 0.483914 | 0.275588 | 0.506443 |
+
+Contrastes pareados de ΔAP con IC95 oficial (bootstrap agrupado; C−B es descriptivo):
+
+| Contraste | ResNet50 | DenseNet121 | ConvNeXt-Tiny |
+|---|---|---|---|
+| B−A | −0.213956 [−0.354741, −0.059050] | −0.256300 [−0.368485, −0.131735] | −0.208326 [−0.319698, −0.091360] |
+| C−A | −0.082720 [−0.235072, 0.074265] | −0.035280 [−0.171397, 0.102659] | 0.022529 [−0.084436, 0.133930] |
+| C−B | 0.131236 [0.008210, 0.246335] | 0.221020 [0.096579, 0.329953] | 0.230855 [0.118224, 0.336154] |
+
+**Lectura (sin causalidad ni equivalencia estadística).** Con tres semillas, B-híbrida tiene menor AP medio que A en las tres arquitecturas y los IC95 de B−A excluyen el cero: la diferencia observada con la semilla 42 se mantiene. Los IC95 de C−A incluyen el cero en las tres: no hay diferencia concluyente (tampoco se demuestra equivalencia). C−B es positivo con IC95 que excluye el cero en las tres, compatible con que parte de la pérdida de B-híbrida proceda de la segmentación automática, aunque la causa no se identificó y C no es desplegable.
+
+**Indicadores de R5 (estado actualizado)** [VERIFICAR REDACCIÓN OFICIAL DEL IOV contra el documento de la tesis]:
+
+| Indicador | Estado |
+|---|---|
+| R5.1 · se evalúan A, B y C | Cumplido, con la desviación declarada de que B es híbrida; evaluadas con tres semillas (135 ejecuciones válidas) |
+| R5.2 · Dice e IoU con datos no usados para ajustar el segmentador | Cumplido (sin cambios) |
+| R5.3 · cobertura de la lesión por el recorte | Cumplido (sin cambios) |
+| R5.4 · ΔAP (B−A y C−A) por arquitectura con IC 95 % | Cumplido con tres semillas; **ya no condicionado a la semilla 42** (el reporte original, de la semilla 42, se conserva). Un solo U-Net por pliegue |
 
 ## Ejecuciones y artefactos válidos
 
@@ -63,6 +103,7 @@ Rutas relativas a la raíz del repositorio; los resultados y los datos derivados
 | 04 | `data/processed/r5_v2/phash_le8_v1/recortes/{manifiesto_recortes.csv, recortes_completo.json, gt/, oof_pred/}`; manifiesto OOF; métricas por imagen; `src/segmentation/roi.py` (lectura estática); imágenes y máscaras de desarrollo |
 | 05 | las 45 ejecuciones válidas (A en `results/r4_v2/…/completa/`; B-híbrida y C en `…/g3b_condiciones_v1/{B_hibrida,C}/completa/`: `run_config.json`, `historial.json`, `predicciones_oof.csv`, `procedencia_g3b.json`, `sello_g3b.json`) y `…/reporte_condiciones/` (T-B1 a T-B4, `bootstrap_resumen.json`, `reporte_condiciones_metadatos.json`); `T3_por_semilla.csv` de R4 solo como contexto |
 | 06 | las predicciones OOF de las 45 ejecuciones, las métricas de segmentación, los manifiestos de máscaras y recortes, y las predicciones de R4 (solo para recuperar los casos difíciles); imágenes y recortes de los ejemplos |
+| 07 | `…/g3b_condiciones_c3sem_v1/reporte_condiciones_abc3sem_v1/` y `…/g3b_condiciones_b3sem_v1/reporte_condiciones_b3sem_v1/` (T-B1, T-B1 por semilla, T-B2, identidad, T-B4, metadatos); `reporte_condiciones/` original; las 135 ejecuciones válidas (A en R4; B-híbrida y C en su carpeta original —semilla 42— y en su raíz de ampliación —semillas 43 y 44—: `run_config.json`, `procedencia_g3b.json`, `sello_g3b.json`, `predicciones_oof.csv`) |
 
 Los `probabilidades_por_epoca.csv` y los checkpoints `*.pth` **no se utilizan**.
 
@@ -92,7 +133,7 @@ Los siete notebooks del estudio preliminar (mapeo histórico, partición 800/200
 ## Limitaciones declaradas
 
 - La partición `phash_le8_v1` es **provisional** (pHash ≤ 8; exploratoria; no equivale a separación por paciente) y deja riesgo residual de similitudes no agrupadas.
-- Un **único U-Net por pliegue y una sola semilla**; B-híbrida y C tienen **una sola semilla** (42): los contrastes son condicionales a ella y no se mide la variabilidad entre semillas de estas condiciones. A se compara siempre con su semilla 42.
+- Un **único U-Net por pliegue (semilla 42)**. En los notebooks originales 01–06, B-híbrida y C tienen **una sola semilla** (42): sus contrastes son condicionales a ella y A se compara con su semilla 42. El notebook complementario 07 (D-079 y D-081, retrospectivo) añade las semillas 43 y 44 de B-híbrida y C: varían el entrenamiento del clasificador, no el segmentador.
 - Las máscaras y los recortes se aceptaron solo para una comparación **exploratoria**; la calidad de segmentación es menor en la clase maligna (38 imágenes).
 - C usa máscaras de referencia al evaluar (no desplegable); B-híbrida y C pueden elegir checkpoints distintos porque sus entradas de validación difieren. Las representaciones difieren además del ROI en la escala efectiva (reescalado a 224 × 224 con relleno).
 - Los intervalos oficiales no cubren la variabilidad del entrenamiento, de la partición ni del segmentador; no hay ajuste por comparaciones múltiples.
