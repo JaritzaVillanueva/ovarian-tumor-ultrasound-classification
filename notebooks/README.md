@@ -22,7 +22,7 @@ notebooks/
     ├── R4_comparacion_arquitecturas/    (disponible; cerrado)
     ├── R5_representaciones_entrada/     (disponible; cerrado; 01–06 originales + 07 complementario)
     ├── R6_seleccion_configuracion/      (01 original + 02 complementario; pendientes de ejecución y revisión en Falcon)
-    ├── R7_optimizacion/                 (pendiente)
+    ├── R7_optimizacion/                 (implementado: 4 notebooks sin salidas; pendiente de ejecución y revisión en Falcon)
     ├── R8_evaluacion_final/             (pendiente)
     └── R9_interfaz_grafica/             (pendiente)
 ```
@@ -36,6 +36,8 @@ R1 y R3 se documentan con sus evidencias metodológicas y bibliográficas (infor
 **R6.** `vigente/R6_seleccion_configuracion/01_seleccion_configuracion.ipynb` sintetiza R4 y R5 y contrasta la regla de selección con el resultado registrado; el notebook histórico `R6_model_selection/01_seleccion_modelo_IOV_AP.ipynb` permanece en su ubicación original y no se ejecuta (su reejecución puede sobrescribir resultados del mapeo anterior).
 
 **Notebooks originales y complementarios (R5 y R6).** Los notebooks `R5/01–06` y `R6/01` son los **originales** y se conservan intactos. `R5/07_comparacion_abc_ampliada.ipynb` y `R6/02_seleccion_configuracion_ampliada.ipynb` son **complementarios**: documentan las ampliaciones D-079 (B-híbrida) y D-081 (C) a las semillas 43 y 44, completando el diseño con tres semillas por condición. Son **retrospectivas** (decididas el 2 de diciembre de 2026, después de R6, R7 y de la evaluación final de R8): ratifican la selección de DenseNet121-A sin modificar R6, R7, R8, R9 ni el sistema congelado. Sus corridas y reportes están en raíces propias (`g3b_condiciones_b3sem_v1/`, `g3b_condiciones_c3sem_v1/`, `seleccion_r6_ampliada_v1/`), sin alterar la evidencia original.
+
+**R7.** Los cuatro notebooks de `vigente/R7_optimizacion/` documentan la optimización vigente de DenseNet121-A (estrategias S1 y S2), el ensamble, el umbral y el sistema final provisional, con una auditoría de la equivalencia experimental. La carpeta histórica `notebooks/R7_optimizacion/` (mapeo anterior, ConvNeXt-Tiny, B0 a B3 y agente histórico) es **otra carpeta, de otro protocolo**: permanece donde está, sin editarse, ejecutarse ni archivarse todavía, y sus cifras no se mezclan con las vigentes. Los notebooks de R7 no leen artefactos de R8.
 
 **Orquestador de R4.** `notebooks/R4_v2/01_g2_baseline_v1.ipynb` lanzó la ejecución original de las 45 corridas de R4. Su ruta y su contenido están vinculados por hash a los registros de trazabilidad y a la verificación de integridad del ejecutor, por lo que **permanece en su ubicación original y no se modifica ni se mueve**. Los notebooks de `vigente/R4_comparacion_arquitecturas/` documentan, analizan e interpretan sus resultados.
 
